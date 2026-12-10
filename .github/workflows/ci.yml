@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Test
+        run: swift test
+
+      # Without RELEASE=1 this also builds while Resources/Info.plist has no update key yet.
+      - name: Build app (Apple Silicon and Intel)
+        run: |
+          set -euo pipefail
+          UNIVERSAL=1 ./build-app.sh
+          archs="$(lipo -archs build/Seine.app/Contents/MacOS/Seine)"
+          echo "Seine: ${archs}"
+          for arch in arm64 x86_64; do
+            case " ${archs} " in
+              *" ${arch} "*) ;;
+              *) echo "build/Seine.app has no ${arch} slice" >&2; exit 1 ;;
+            esac
+          done
+
+      - name: Build DMG
+        run: scripts/make-dmg.sh
+
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: shellcheck
+        run: shellcheck install.sh build-app.sh scripts/*.sh
