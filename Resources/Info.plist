@@ -45,6 +45,8 @@
     <string>NSApplication</string>
     <key>SUEnableAutomaticChecks</key>
     <true/>
+    <key>SUPublicEDKey</key>
+    <string>KG9WfsR5ztLL+lZgroN1kXKAoucaJ0D8M2CBQKAG5QE=</string>
     <key>SUFeedURL</key>
     <string>https://github.com/SherinBloemendaal/seine/releases/latest/download/appcast.xml</string>
     <key>SURequireSignedFeed</key>
