@@ -45,7 +45,7 @@ struct SeineApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Started at launch, so the daily check runs even before a window opens.
     let updater = AppUpdater()
-    let app = AppModel()
+    let app = AppModel(storage: Demo.isOn ? DemoStorage() : NetworkFiles())
     let notifier = Notifier()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -62,6 +62,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             notifier.report(outcome, settings: app.settings)
         }
         app.start()
+        if Demo.isOn {
+            if Demo.isDark { NSApp.appearance = NSAppearance(named: .darkAqua) }
+            NSApp.activate()
+        }
     }
 
     /// With the menu bar item the app lives on after its window closes, so the background

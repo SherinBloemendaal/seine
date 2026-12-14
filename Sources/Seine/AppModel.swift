@@ -193,6 +193,10 @@ final class AppModel {
 
     /// Starts watching the Mac's connections and loads what is known about the current one.
     func start() {
+        if Demo.isOn {
+            showDemo()
+            return
+        }
         guard pathMonitor == nil else { return }
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { [weak self] _ in
@@ -207,7 +211,20 @@ final class AppModel {
         }
     }
 
+    /// Puts the made-up network of the demo on screen. Nothing is scanned or watched.
+    private func showDemo() {
+        guard let interface = Demo.interface else { return }
+        knownNetworks = [Demo.network(now: now())]
+        interfaces = [interface]
+        networkNames = [interface.id: Demo.networkName]
+        interfaceKinds = [interface.id: .wifi]
+        availability = .connected
+        network = knownNetworks.first
+        if Demo.opensDetails { openedDeviceID = Demo.openedID }
+    }
+
     func refreshInterfaces() async {
+        guard !Demo.isOn else { return }
         let found = (try? await LocalNetwork.interfaces()) ?? []
         var names: [String: String] = [:]
         var kinds: [String: InterfaceKind] = [:]
@@ -353,7 +370,7 @@ final class AppModel {
 
     /// Scans the network on screen. A scan that is already running goes on.
     func startScan(background: Bool = false) {
-        guard !isScanning, availability == .connected || availability == .checking, let subnet = scanSubnet, network != nil else { return }
+        guard !Demo.isOn, !isScanning, availability == .connected || availability == .checking, let subnet = scanSubnet, network != nil else { return }
         run(scanner.scan(subnet, options: scanOptions), background: background)
     }
 
