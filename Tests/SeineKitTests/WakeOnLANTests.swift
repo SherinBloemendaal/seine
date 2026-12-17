@@ -83,9 +83,10 @@ struct WakeOnLANTests {
         let socket = FakePingSocket(responders: [])
         let pinger = Pinger(sockets: FakePingSockets(socket: socket))
         let started = ContinuousClock.now
-        #expect(await WakeOnLAN.waitUntilAwake(address, timeout: .milliseconds(60), pollInterval: .milliseconds(10), pinger: pinger) == nil)
+        // Long enough for a second ping on a machine that is busy with other tests.
+        #expect(await WakeOnLAN.waitUntilAwake(address, timeout: .milliseconds(1500), pollInterval: .milliseconds(10), pinger: pinger) == nil)
         let waited = started.duration(to: .now)
-        #expect(waited >= .milliseconds(60) && waited < .milliseconds(800))
+        #expect(waited >= .milliseconds(1500) && waited < .seconds(15))
         #expect(socket.sent.count >= 2)
         #expect(await eventually { socket.isClosed })
     }

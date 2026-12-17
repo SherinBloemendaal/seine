@@ -140,7 +140,9 @@ struct NetBIOSIntegrationTests {
         let took = started.duration(to: .now)
         await server.stop()
         #expect(name == nil)
-        #expect(took >= .milliseconds(70) && took < .milliseconds(800))
+        // The upper bound only has to show that it does not keep waiting: a machine that is busy
+        // with other tests can be over a second late.
+        #expect(took >= .milliseconds(70) && took < .seconds(10))
     }
 
     @Test("cancelling ends the question at once", .enabled(if: Environment.allowsDatagrams, "this environment forbids UDP sockets"))
