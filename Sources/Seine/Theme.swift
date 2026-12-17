@@ -10,6 +10,14 @@ extension Color {
             return NSColor(hex: isDark ? dark : light, alpha: isDark ? darkAlpha : lightAlpha)
         })
     }
+
+    /// The user's accent color, thinned to a wash over whatever lies under it.
+    static func accentWash(light: Double, dark: Double) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+            return NSColor.controlAccentColor.withAlphaComponent(isDark ? dark : light)
+        })
+    }
 }
 
 extension NSColor {
@@ -26,10 +34,11 @@ extension NSColor {
 /// The colors and sizes of the design. Surfaces that macOS draws itself (the sidebar, the
 /// toolbar, popovers) keep the system's glass; these are for what lies on them.
 enum Theme {
-    /// The blue of buttons, icons, links and bars.
-    static let accent = Color.dynamic(light: 0x0B63CE, dark: 0x6AAEFF)
+    /// The color of icons, links and bars: the accent color the user chose in System
+    /// Settings, as buttons and the sidebar get it from macOS.
+    static let accent = Color(nsColor: .controlAccentColor)
     /// The fill behind an accent icon.
-    static let accentTint = Color.dynamic(light: 0xE6EFFB, dark: 0x243A5C)
+    static let accentTint = Color.accentWash(light: 0.10, dark: 0.30)
     static let online = Color.dynamic(light: 0x2F9E4F, dark: 0x3FBF63)
     /// Text that says something is good: "Online", a strong signal.
     static let positive = Color.dynamic(light: 0x1B7A3A, dark: 0x58C878)
@@ -42,8 +51,8 @@ enum Theme {
     static let failure = Color.dynamic(light: 0xA32A08, dark: 0xFF8A66)
     static let failureTint = Color.dynamic(light: 0xFBE6DF, dark: 0x4A2218)
 
-    static let infoBanner = Color.dynamic(light: 0xEAF2FD, dark: 0x1D2C44)
-    static let infoBannerEdge = Color.dynamic(light: 0xD3E3F9, dark: 0x2B4166)
+    static let infoBanner = Color.accentWash(light: 0.08, dark: 0.22)
+    static let infoBannerEdge = Color.accentWash(light: 0.18, dark: 0.35)
 
     /// The plain content behind every screen.
     static let content = Color(nsColor: .windowBackgroundColor)

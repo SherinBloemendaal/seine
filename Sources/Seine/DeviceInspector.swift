@@ -35,7 +35,6 @@ struct DeviceInspector: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .tint(Theme.accent)
         .onChange(of: device.id, initial: true) {
             app.devicePing.retarget(device.address.description)
             app.portScan.retarget(device.address)
@@ -84,11 +83,11 @@ struct DeviceInspector: View {
             .menuIndicator(.hidden)
             .buttonStyle(.borderless)
             .fixedSize()
-            Button(L("Close Details"), systemImage: "xmark") { app.closeInspector() }
+            Button(L("Close details"), systemImage: "xmark") { app.closeInspector() }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
-                .help(L("Close Details"))
+                .help(L("Close details"))
         }
         .padding(.leading, 20)
         .padding(.trailing, 12)
@@ -172,9 +171,8 @@ struct DeviceInspector: View {
                 if device.mac != nil {
                     Button(L("Send Wake-on-LAN"), systemImage: "power") { app.wakeTargetID = device.id }
                         .buttonStyle(.glassProminent)
-                        .tint(Theme.accent)
                 }
-                Button(L("Ping Again"), systemImage: "waveform.path.ecg") { app.ping(device) }
+                Button(L("Ping again"), systemImage: "waveform.path.ecg") { app.ping(device) }
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
@@ -271,11 +269,11 @@ struct DeviceInspector: View {
         return Grid(horizontalSpacing: 8, verticalSpacing: 8) {
             GridRow {
                 ActionTile(title: L("Ping"), symbol: "waveform.path.ecg") { app.ping(device) }
-                ActionTile(title: L("Port Scan"), symbol: "cable.connector") { app.scanPorts(device) }
+                ActionTile(title: L("Port scan"), symbol: "cable.connector") { app.scanPorts(device) }
                 ActionTile(title: L("Traceroute"), symbol: "point.bottomleft.forward.to.point.topright.scurvepath") { app.trace(device) }
             }
             GridRow {
-                ActionTile(title: L("Open Web"), symbol: "arrow.up.forward.square") {
+                ActionTile(title: L("Open web"), symbol: "arrow.up.forward.square") {
                     if let web { NSWorkspace.shared.open(web) }
                 }
                 .disabled(web == nil)
@@ -408,7 +406,7 @@ private struct WakeProgress: View {
                     message: route + " " + String(format: L("Waiting for an answer… %@"), timer(timeline.date))
                 ) {
                     Button(L("Cancel")) { app.dismissWake() }
-                    Button(L("Send Again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
+                    Button(L("Send again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
                 }
             }
         case let .awake(after, at):
@@ -436,7 +434,7 @@ private struct WakeProgress: View {
                 title: String(format: L("%@ did not wake up"), device.displayName),
                 message: L("No answer within 2 minutes. Check that Wake-on-LAN is switched on in the device, and that it is connected by cable or supports waking over Wi-Fi.")
             ) {
-                Button(L("Send Again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
+                Button(L("Send again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
                 Button(L("Close")) { app.dismissWake() }
             }
         case .failed:
@@ -446,7 +444,7 @@ private struct WakeProgress: View {
                 title: L("The packet could not be sent"),
                 message: L("Check the connection and try again.")
             ) {
-                Button(L("Send Again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
+                Button(L("Send again"), systemImage: "arrow.clockwise") { app.sendWake(request) }
                 Button(L("Close")) { app.dismissWake() }
             }
         }
@@ -491,7 +489,6 @@ private struct PortPanel: View {
                         app.scanPorts(device)
                     }
                     .buttonStyle(.glassProminent)
-                    .tint(Theme.accent)
                 }
             }
             if session.choice == .custom {
@@ -582,7 +579,7 @@ private struct PortPanel: View {
                     Button(String(format: L("Open %@"), web.absoluteString), systemImage: "arrow.up.forward.square") { NSWorkspace.shared.open(web) }
                 }
                 if device.isNew {
-                    Button(L("Mark as Known"), systemImage: "checkmark") { app.markKnown(device.id) }
+                    Button(L("Mark as known"), systemImage: "checkmark") { app.markKnown(device.id) }
                 }
             }
         } else if session.open.isEmpty {

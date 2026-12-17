@@ -26,7 +26,6 @@ struct PingPanel: View {
                 } else {
                     Button(L("Start"), systemImage: "play.fill", action: session.start)
                         .buttonStyle(.glassProminent)
-                        .tint(Theme.accent)
                         .disabled(session.host.trimmingCharacters(in: .whitespaces).isEmpty)
                         .fixedSize()
                 }
@@ -70,7 +69,6 @@ struct PingPanel: View {
                 ) {
                     Button(L("Send Wake-on-LAN"), systemImage: "power") { wake(device) }
                         .buttonStyle(.glassProminent)
-                        .tint(Theme.accent)
                 }
             } else {
                 NoticeBlock(

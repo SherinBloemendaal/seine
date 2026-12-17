@@ -849,12 +849,12 @@
         }
       }
     },
-    "Add to Favourites": {
+    "Add to favourites": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add to Favourites"
+            "value": "Add to favourites"
           }
         },
         "nl": {
@@ -925,22 +925,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle 65.535 poorten"
-          }
-        }
-      }
-    },
-    "All Devices": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All Devices"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle apparaten"
           }
         }
       }
@@ -1105,12 +1089,12 @@
         }
       }
     },
-    "Back to the Automatic Range": {
+    "Back to the automatic range": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to the Automatic Range"
+            "value": "Back to the automatic range"
           }
         },
         "nl": {
@@ -1217,22 +1201,6 @@
         }
       }
     },
-    "Check Now": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check Now"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Controleer nu"
-          }
-        }
-      }
-    },
     "Check common ports during a scan": {
       "localizations": {
         "en": {
@@ -1249,22 +1217,6 @@
         }
       }
     },
-    "Check for Updates…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check for Updates…"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoek naar updates…"
-          }
-        }
-      }
-    },
     "Check for updates automatically": {
       "localizations": {
         "en": {
@@ -1277,6 +1229,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoek automatisch naar updates"
+          }
+        }
+      }
+    },
+    "Check for updates…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek naar updates…"
+          }
+        }
+      }
+    },
+    "Check now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check now"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer nu"
           }
         }
       }
@@ -1345,12 +1329,12 @@
         }
       }
     },
-    "Clear History": {
+    "Clear history": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear History"
+            "value": "Clear history"
           }
         },
         "nl": {
@@ -1361,12 +1345,12 @@
         }
       }
     },
-    "Clear History…": {
+    "Clear history…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear History…"
+            "value": "Clear history…"
           }
         },
         "nl": {
@@ -1425,12 +1409,12 @@
         }
       }
     },
-    "Close Details": {
+    "Close details": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close Details"
+            "value": "Close details"
           }
         },
         "nl": {
@@ -1553,28 +1537,12 @@
         }
       }
     },
-    "Copy All": {
+    "Copy IP address": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy All"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopieer alles"
-          }
-        }
-      }
-    },
-    "Copy IP Address": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy IP Address"
+            "value": "Copy IP address"
           }
         },
         "nl": {
@@ -1585,18 +1553,34 @@
         }
       }
     },
-    "Copy MAC Address": {
+    "Copy MAC address": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy MAC Address"
+            "value": "Copy MAC address"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer MAC-adres"
+          }
+        }
+      }
+    },
+    "Copy all": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy all"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer alles"
           }
         }
       }
@@ -1681,22 +1665,6 @@
         }
       }
     },
-    "DNS Lookup": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DNS Lookup"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DNS opzoeken"
-          }
-        }
-      }
-    },
     "DNS and DHCP": {
       "localizations": {
         "en": {
@@ -1709,6 +1677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "DNS en DHCP"
+          }
+        }
+      }
+    },
+    "DNS lookup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS lookup"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS opzoeken"
           }
         }
       }
@@ -2049,12 +2033,12 @@
         }
       }
     },
-    "Forget This Device": {
+    "Forget this device": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Forget This Device"
+            "value": "Forget this device"
           }
         },
         "nl": {
@@ -2785,12 +2769,12 @@
         }
       }
     },
-    "Look Up": {
+    "Look up": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Look Up"
+            "value": "Look up"
           }
         },
         "nl": {
@@ -2913,22 +2897,6 @@
         }
       }
     },
-    "Mark All as Known": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark All as Known"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles als bekend markeren"
-          }
-        }
-      }
-    },
     "Mark all as known": {
       "localizations": {
         "en": {
@@ -2945,12 +2913,12 @@
         }
       }
     },
-    "Mark as Known": {
+    "Mark as known": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mark as Known"
+            "value": "Mark as known"
           }
         },
         "nl": {
@@ -3185,12 +3153,12 @@
         }
       }
     },
-    "Network Info": {
+    "Network info": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Network Info"
+            "value": "Network info"
           }
         },
         "nl": {
@@ -3921,22 +3889,6 @@
         }
       }
     },
-    "Open Web": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Web"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open web"
-          }
-        }
-      }
-    },
     "Open ports": {
       "localizations": {
         "en": {
@@ -3953,18 +3905,18 @@
         }
       }
     },
-    "Other Range…": {
+    "Open web": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other Range…"
+            "value": "Open web"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ander bereik…"
+            "value": "Open web"
           }
         }
       }
@@ -4049,12 +4001,12 @@
         }
       }
     },
-    "Ping Again": {
+    "Ping again": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ping Again"
+            "value": "Ping again"
           }
         },
         "nl": {
@@ -4173,22 +4125,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poort 62078 wordt gebruikt om met een Mac te synchroniseren."
-          }
-        }
-      }
-    },
-    "Port Scan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Port Scan"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poortscan"
           }
         }
       }
@@ -4577,12 +4513,12 @@
         }
       }
     },
-    "Remove from Favourites": {
+    "Remove from favourites": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove from Favourites"
+            "value": "Remove from favourites"
           }
         },
         "nl": {
@@ -4801,38 +4737,6 @@
         }
       }
     },
-    "Scan Network": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan Network"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netwerk scannen"
-          }
-        }
-      }
-    },
-    "Scan Ports": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan Ports"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poorten scannen"
-          }
-        }
-      }
-    },
     "Scan again": {
       "localizations": {
         "en": {
@@ -4909,6 +4813,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Netwerk scannen"
+          }
+        }
+      }
+    },
+    "Scan ports": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan ports"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poorten scannen"
           }
         }
       }
@@ -5217,22 +5137,6 @@
         }
       }
     },
-    "Send Again": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send Again"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opnieuw versturen"
-          }
-        }
-      }
-    },
     "Send Wake-on-LAN": {
       "localizations": {
         "en": {
@@ -5261,6 +5165,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verstuur een magic packet"
+          }
+        }
+      }
+    },
+    "Send again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send again"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw versturen"
           }
         }
       }
@@ -5425,38 +5345,6 @@
         }
       }
     },
-    "Show Details": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Details"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toon gegevens"
-          }
-        }
-      }
-    },
-    "Show Public IP": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Public IP"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toon publiek IP"
-          }
-        }
-      }
-    },
     "Show Seine in the menu bar": {
       "localizations": {
         "en": {
@@ -5489,6 +5377,22 @@
         }
       }
     },
+    "Show details": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show details"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon gegevens"
+          }
+        }
+      }
+    },
     "Show offline devices": {
       "localizations": {
         "en": {
@@ -5501,6 +5405,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toon offline apparaten"
+          }
+        }
+      }
+    },
+    "Show public IP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show public IP"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon publiek IP"
           }
         }
       }
@@ -5649,12 +5569,12 @@
         }
       }
     },
-    "Stop Scan": {
+    "Stop scan": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop Scan"
+            "value": "Stop scan"
           }
         },
         "nl": {
@@ -6657,12 +6577,12 @@
         }
       }
     },
-    "Wi-Fi Settings": {
+    "Wi-Fi settings": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi Settings"
+            "value": "Wi-Fi settings"
           }
         },
         "nl": {

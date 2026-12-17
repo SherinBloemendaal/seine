@@ -10,12 +10,11 @@ struct SeineApp: App {
         Window(L("Seine"), id: "main") {
             ContentView(app: appDelegate.app)
                 .frame(minWidth: 860, minHeight: 540)
-                .tint(Theme.accent)
         }
         .defaultSize(width: 1200, height: 800)
         .commands {
             CommandGroup(after: .appInfo) {
-                Button(L("Check for Updates…")) { appDelegate.updater.checkForUpdates() }
+                Button(L("Check for updates…")) { appDelegate.updater.checkForUpdates() }
                     .disabled(!appDelegate.updater.canCheckForUpdates)
             }
             MenuCommands(app: appDelegate.app)
@@ -27,7 +26,6 @@ struct SeineApp: App {
 
         MenuBarExtra(isInserted: menuBarItemShown) {
             MenuBarView(app: appDelegate.app)
-                .tint(Theme.accent)
         } label: {
             MenuBarLabel(app: appDelegate.app)
         }
@@ -92,29 +90,29 @@ struct MenuCommands: Commands {
     var body: some Commands {
         CommandGroup(replacing: .newItem) {}
         CommandMenu(L("Scan")) {
-            Button(app.progress?.isBackground == false ? L("Stop Scan") : L("Scan Network")) {
+            Button(app.progress?.isBackground == false ? L("Stop scan") : L("Scan network")) {
                 if app.progress?.isBackground == false { app.stopScan() } else { app.startScan() }
             }
             .keyboardShortcut("r")
             .disabled(app.availability == .disconnected || app.availability == .denied)
-            Button(L("Other Range…")) {
+            Button(L("Other range…")) {
                 app.show(.all)
                 app.isAskingForRange = true
             }
             Divider()
-            Button(L("Mark All as Known")) { app.markAllKnown() }
+            Button(L("Mark all as known")) { app.markAllKnown() }
                 .disabled(app.newDevices.isEmpty)
         }
         CommandGroup(before: .sidebar) {
-            Button(L("All Devices")) { app.show(.all) }.keyboardShortcut("1")
+            Button(L("All devices")) { app.show(.all) }.keyboardShortcut("1")
             Button(L("Online")) { app.show(.online) }.keyboardShortcut("2")
             Button(L("Offline")) { app.show(.offline) }.keyboardShortcut("3")
             Button(L("New")) { app.show(.new) }.keyboardShortcut("4")
             Divider()
-            Button(L("Network Info")) { go(.networkInfo) }.keyboardShortcut("5")
+            Button(L("Network info")) { go(.networkInfo) }.keyboardShortcut("5")
             Button(L("Ping")) { go(.ping) }.keyboardShortcut("6")
             Button(L("Traceroute")) { go(.traceroute) }.keyboardShortcut("7")
-            Button(L("DNS Lookup")) { go(.dns) }.keyboardShortcut("8")
+            Button(L("DNS lookup")) { go(.dns) }.keyboardShortcut("8")
             Button(L("Wake-on-LAN")) { go(.wake) }.keyboardShortcut("9")
             Divider()
         }

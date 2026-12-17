@@ -74,7 +74,6 @@ struct MenuBarView: View {
                     Text(L("Open Seine")).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(Theme.accent)
                 Button(L("Settings"), systemImage: "gearshape") {
                     NSApp.activate()
                     openSettings()

@@ -40,7 +40,7 @@ struct NetworkInfoView: View {
                     InfoCard(title: L("DNS and DHCP"), symbol: "globe", rows: dnsRows)
                     InfoCard(title: L("Internet"), symbol: "arrow.up.forward.square", rows: internetRows) {
                         if publicAddress == nil {
-                            Button(L("Show Public IP")) { showPublicAddress() }
+                            Button(L("Show public IP")) { showPublicAddress() }
                                 .buttonStyle(.glass)
                                 .controlSize(.small)
                                 .disabled(isLoadingPublicAddress)
@@ -49,11 +49,11 @@ struct NetworkInfoView: View {
                 }
             }
         }
-        .navigationTitle(L("Network Info"))
+        .navigationTitle(L("Network info"))
         .navigationSubtitle(updatedAt.map { String(format: L("%@ · updated %@"), app.networkTitle, Format.time($0)) } ?? app.networkTitle)
         .toolbar {
             ToolbarItem {
-                Button(L("Copy All"), systemImage: "doc.on.doc") { Pasteboard.copy(report) }
+                Button(L("Copy all"), systemImage: "doc.on.doc") { Pasteboard.copy(report) }
                     .labelStyle(.titleAndIcon)
                     .disabled(details == nil)
             }
@@ -62,7 +62,6 @@ struct NetworkInfoView: View {
                 Button(L("Refresh"), systemImage: "arrow.clockwise") { Task { await refresh() } }
                     .labelStyle(.titleAndIcon)
                     .buttonStyle(.glassProminent)
-                    .tint(Theme.accent)
                     .disabled(isRefreshing)
                     .keyboardShortcut("r")
             }

@@ -70,7 +70,6 @@ struct DeviceListView: View {
                 }
                 .labelStyle(.titleAndIcon)
                 .buttonStyle(.glassProminent)
-                .tint(Theme.accent)
                 .disabled(app.availability == .disconnected || app.availability == .denied)
                 .keyboardShortcut("r")
             }
@@ -368,29 +367,29 @@ struct DeviceMenu: View {
 
     var body: some View {
         if !isInInspector {
-            Button(L("Show Details"), systemImage: "info.circle") { app.open(device) }
+            Button(L("Show details"), systemImage: "info.circle") { app.open(device) }
             Divider()
         }
         Button(L("Ping"), systemImage: "waveform.path.ecg") { app.ping(device) }
-        Button(L("Scan Ports"), systemImage: "cable.connector") { app.scanPorts(device) }
+        Button(L("Scan ports"), systemImage: "cable.connector") { app.scanPorts(device) }
         if device.mac != nil, !device.isThisMac {
             Button(L("Wake…"), systemImage: "power") { app.wakeTargetID = device.id }
         }
         Divider()
-        Button(L("Copy IP Address"), systemImage: "doc.on.doc") { Pasteboard.copy(device.address.description) }
+        Button(L("Copy IP address"), systemImage: "doc.on.doc") { Pasteboard.copy(device.address.description) }
         if let mac = device.mac {
-            Button(L("Copy MAC Address")) { Pasteboard.copy(mac.description) }
+            Button(L("Copy MAC address")) { Pasteboard.copy(mac.description) }
         }
         Divider()
-        Button(device.isFavorite ? L("Remove from Favourites") : L("Add to Favourites"), systemImage: device.isFavorite ? "star.slash" : "star") {
+        Button(device.isFavorite ? L("Remove from favourites") : L("Add to favourites"), systemImage: device.isFavorite ? "star.slash" : "star") {
             app.update(device.id) { $0.isFavorite.toggle() }
         }
         if device.isNew {
-            Button(L("Mark as Known"), systemImage: "checkmark") { app.markKnown(device.id) }
+            Button(L("Mark as known"), systemImage: "checkmark") { app.markKnown(device.id) }
         }
         if !device.isOnline {
             Divider()
-            Button(L("Forget This Device"), systemImage: "trash", role: .destructive) { app.forget(device.id) }
+            Button(L("Forget this device"), systemImage: "trash", role: .destructive) { app.forget(device.id) }
         }
     }
 }
@@ -597,7 +596,6 @@ private struct FirstScanState: View {
         } actions: {
             Button(L("Scan network"), systemImage: "dot.radiowaves.left.and.right") { app.startScan() }
                 .buttonStyle(.glassProminent)
-                .tint(Theme.accent)
                 .keyboardShortcut(.defaultAction)
             Button(L("Other range…")) { app.isAskingForRange = true }
                 .buttonStyle(.glass)
@@ -679,7 +677,6 @@ private struct NoAccessState: View {
                 }
             }
             .buttonStyle(.glassProminent)
-            .tint(Theme.accent)
             Button(L("Try again"), systemImage: "arrow.clockwise") {
                 Task {
                     await app.checkAccess()
@@ -701,13 +698,12 @@ private struct NoNetworkState: View {
         ) {
             LargeIconTile(symbol: "wifi.slash", tone: .neutral)
         } actions: {
-            Button(L("Wi-Fi Settings"), systemImage: "wifi") {
+            Button(L("Wi-Fi settings"), systemImage: "wifi") {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.wifi-settings-extension") {
                     NSWorkspace.shared.open(url)
                 }
             }
             .buttonStyle(.glassProminent)
-            .tint(Theme.accent)
         }
     }
 }
@@ -750,7 +746,6 @@ private struct RangeSheet: View {
                     .keyboardShortcut(.cancelAction)
                 Button(L("Scan"), action: scan)
                     .buttonStyle(.glassProminent)
-                    .tint(Theme.accent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(subnet == nil || problem != nil)
             }

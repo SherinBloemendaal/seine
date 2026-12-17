@@ -77,10 +77,10 @@ The range is the network of the connection you picked in the sidebar. **Settings
 
 | Tool         | What it does                                                                                          |
 | ------------ | ----------------------------------------------------------------------------------------------------- |
-| Network Info | Your Mac's address, router, Wi-Fi channel and signal, DNS and DHCP, and whether the internet answers. |
+| Network info | Your Mac's address, router, Wi-Fi channel and signal, DNS and DHCP, and whether the internet answers. |
 | Ping         | A continuous or counted ping of any host, with minimum, average, maximum, loss and a chart.           |
 | Traceroute   | Every router between your Mac and a host, with three timings per hop.                                 |
-| DNS Lookup   | A, AAAA, MX, TXT and PTR records, from the system's resolver or a server you pick.                    |
+| DNS lookup   | A, AAAA, MX, TXT and PTR records, from the system's resolver or a server you pick.                    |
 | Wake-on-LAN  | Sends a magic packet to a sleeping device and waits until it answers.                                 |
 | Port scan    | In the details of a device: common ports, ports 1 to 1,024, all ports or a list of your own.          |
 
@@ -90,7 +90,7 @@ Seine works on your own network and keeps what it finds on your Mac, in `~/Libra
 
 | What leaves your network                            | When                                                             |
 | --------------------------------------------------- | ---------------------------------------------------------------- |
-| One ping to `1.1.1.1`                               | When you open Network Info, to see whether the internet answers. |
+| One ping to `1.1.1.1`                               | When you open Network info, to see whether the internet answers. |
 | One DNS question to `1.1.1.1` (or `208.67.222.222`) | Only when you press **Show Public IP**.                          |
 | The check for a new release                         | Once a day, unless you switch it off in Settings.                |
 | What you ask for yourself                           | A ping, traceroute or DNS lookup of a host outside your network. |
@@ -102,14 +102,14 @@ Seine works on your own network and keeps what it finds on your Mac, in `~/Libra
 | Scan the network   | ⌘R       |
 | Search the devices | ⌘F       |
 | Close the details  | Esc      |
-| Show All Devices   | ⌘1       |
-| Show Online        | ⌘2       |
-| Show Offline       | ⌘3       |
-| Show New           | ⌘4       |
-| Network Info       | ⌘5       |
+| Show all devices   | ⌘1       |
+| Show online        | ⌘2       |
+| Show offline       | ⌘3       |
+| Show new           | ⌘4       |
+| Network info       | ⌘5       |
 | Ping               | ⌘6       |
 | Traceroute         | ⌘7       |
-| DNS Lookup         | ⌘8       |
+| DNS lookup         | ⌘8       |
 | Wake-on-LAN        | ⌘9       |
 | Settings           | ⌘,       |
 

@@ -28,7 +28,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
                 identifier: Self.newDeviceCategory,
                 actions: [
                     UNNotificationAction(identifier: Self.viewAction, title: L("View"), options: [.foreground]),
-                    UNNotificationAction(identifier: Self.markKnownAction, title: L("Mark as Known")),
+                    UNNotificationAction(identifier: Self.markKnownAction, title: L("Mark as known")),
                 ],
                 intentIdentifiers: []
             ),

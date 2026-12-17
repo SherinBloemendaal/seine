@@ -32,7 +32,6 @@ struct TracerouteView: View {
                 } else {
                     Button(hops.isEmpty ? L("Trace") : L("Again"), systemImage: hops.isEmpty ? "play.fill" : "arrow.clockwise", action: start)
                         .buttonStyle(.glassProminent)
-                        .tint(Theme.accent)
                         .controlSize(.large)
                         .keyboardShortcut(.defaultAction)
                 }

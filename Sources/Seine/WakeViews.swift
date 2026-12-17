@@ -96,7 +96,6 @@ struct WakeForm: View {
                 }
                 Button(L("Send"), systemImage: "power", action: send)
                     .buttonStyle(.glassProminent)
-                    .tint(Theme.accent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(mac == nil || address(of: destination) == nil)
             }
@@ -150,7 +149,6 @@ struct WakeSheet: View {
         .padding(.top, 22)
         .padding(.bottom, 20)
         .frame(width: 460)
-        .tint(Theme.accent)
     }
 }
 

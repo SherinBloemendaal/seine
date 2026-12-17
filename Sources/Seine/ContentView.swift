@@ -71,10 +71,10 @@ private struct Sidebar: View {
                 }
             }
             Section(L("Tools")) {
-                row(.networkInfo, L("Network Info"), "info.circle")
+                row(.networkInfo, L("Network info"), "info.circle")
                 row(.ping, L("Ping"), "waveform.path.ecg")
                 row(.traceroute, L("Traceroute"), "point.bottomleft.forward.to.point.topright.scurvepath")
-                row(.dns, L("DNS Lookup"), "globe")
+                row(.dns, L("DNS lookup"), "globe")
                 row(.wake, L("Wake-on-LAN"), "power")
             }
         }
@@ -85,12 +85,15 @@ private struct Sidebar: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             SettingsLink {
-                Label(L("Settings"), systemImage: "slider.horizontal.3")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(.rect)
+                Label {
+                    Text(L("Settings"))
+                } icon: {
+                    Image(systemName: "slider.horizontal.3").foregroundStyle(.tint)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .fontWeight(.medium)
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
         }
@@ -122,10 +125,10 @@ private struct NetworkPicker: View {
             .pickerStyle(.inline)
             if app.settings.customRange != nil {
                 Divider()
-                Button(L("Back to the Automatic Range")) { app.settings.customRange = nil }
+                Button(L("Back to the automatic range")) { app.settings.customRange = nil }
             }
             Divider()
-            Button(L("Other Range…")) {
+            Button(L("Other range…")) {
                 app.show(.all)
                 app.isAskingForRange = true
             }

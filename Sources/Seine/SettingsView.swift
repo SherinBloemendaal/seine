@@ -26,7 +26,6 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .frame(width: 620)
-        .tint(Theme.accent)
     }
 }
 
@@ -65,7 +64,7 @@ private struct GeneralSettings: View {
                     HStack(spacing: 10) {
                         Text(updater.lastCheck.map { Format.day($0).capitalizedFirst } ?? L("Never"))
                             .foregroundStyle(.secondary)
-                        Button(L("Check Now")) { updater.checkForUpdates() }
+                        Button(L("Check now")) { updater.checkForUpdates() }
                             .disabled(!updater.canCheckForUpdates)
                     }
                 }
@@ -250,7 +249,7 @@ private struct AdvancedSettings: View {
             }
             Section(L("History")) {
                 LabeledContent {
-                    Button(L("Clear History…"), role: .destructive) { isConfirmingClear = true }
+                    Button(L("Clear history…"), role: .destructive) { isConfirmingClear = true }
                 } label: {
                     TipLabel(
                         title: String(format: L("%@ networks remembered"), Format.count(app.knownNetworks.count)),
@@ -260,7 +259,7 @@ private struct AdvancedSettings: View {
             }
         }
         .confirmationDialog(L("Clear the history of every network?"), isPresented: $isConfirmingClear) {
-            Button(L("Clear History"), role: .destructive) { Task { await app.clearHistory() } }
+            Button(L("Clear history"), role: .destructive) { Task { await app.clearHistory() } }
         } message: {
             Text(L("All remembered devices, names and favourites are removed. This cannot be undone."))
         }

@@ -74,9 +74,8 @@ struct DNSLookupView: View {
                 }
                 .labelsHidden()
                 .fixedSize()
-                Button(L("Look Up"), systemImage: "magnifyingglass", action: start)
+                Button(L("Look up"), systemImage: "magnifyingglass", action: start)
                     .buttonStyle(.glassProminent)
-                    .tint(Theme.accent)
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
                     .disabled(isRunning || host.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -124,7 +123,7 @@ struct DNSLookupView: View {
                 .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle(L("DNS Lookup"))
+        .navigationTitle(L("DNS lookup"))
         .navigationSubtitle(L("Look up names and addresses"))
         .toolbar {
             ToolbarItem {
